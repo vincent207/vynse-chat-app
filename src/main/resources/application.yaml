@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: pushnotificationflutter
+  datasource:
+    url: jdbc:postgresql://localhost:5432/chat_app
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  data:
+    redis:
+      host: localhost
+      password: vynse1!
+      port: 6379
+      timeout: 2000ms
+      connect-timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 10
+          max-idle: 5
+          min-idle: 2
+          max-wait: 1000ms
+  cache:
+    type: redis
+    redis:
+      time-to-live: 300000
+      cache-null-values: false
+
+kind: Application
+
+firebase:
+  service-account-path: classpath:firebase/firebase-service-account.json
+
+logging:
+  level:
+    root: INFO
+    com.vynse: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
